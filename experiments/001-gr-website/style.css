@@ -59,3 +59,32 @@ body {
 }
 
 /* navbar styling */
+
+
+/* ---styling for the footer section---  */
+footer{
+    margin:23px auto;
+    position:absolute;
+    bottom:0;
+}
+footer .foot-container{
+    z-index:20;
+    display:grid;
+    color:#b3b3b3;
+    grid-template-columns: repeat(4,1fr);
+    justify-items: space-around;
+    gap:10px;
+    /* background-color: blueviolet;*/
+    width:80vw; 
+    margin:0 auto;
+    
+    
+}
+.foot-container a{
+    color: #b3b3b3;
+    text-decoration:none;
+    font-size:16px;
+    /* text-align:left; */
+
+}
+/* ---styling for the footer section---  */
