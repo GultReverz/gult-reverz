@@ -1,0 +1,61 @@
+/* Outer page frame */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Share+Tech+Mono&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: #080808;
+}
+
+/* Border surrounding the whole page */
+.page-frame {
+    min-height: calc(100vh - 16px);
+    border: 1px solid #77766D;
+    outline: 1px solid rgba(180, 180, 170, 0.25);
+    outline-offset: -5px;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+
+/* navbar styling */
+
+
+/* styling of navabar */
+.navbar a{
+
+    color: yellow; 
+    text-decoration: none;
+    margin:1em;
+    font-family: montserrat;
+    font-size:25px;
+     /* border-right:2px solid yellow;
+     padding-right:10px; */
+
+
+  
+   
+
+
+}
+.navbar{
+    display:flex;
+    max-width:100%;
+    border-bottom:2px solid silver;
+    border-top:2px solid silver;
+    /* gap:20px; */
+  
+    /* gap:30px; */
+      
+/*     
+   border-bottom:2px solid yellow; */
+}
+
+/* navbar styling */

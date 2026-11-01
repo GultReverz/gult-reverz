@@ -1,0 +1,124 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:montserrat;
+}
+
+body{
+    /* background-color:#0B0B09; */
+    background:url("../images/gradient.png");
+    background-repeat:no-repeat;
+    background-size:cover;
+    /* background-position:center center; */
+background-attachment: fixed;
+   
+}
+
+/* navbar styling */
+
+
+/* container styling */
+
+.container{
+    margin:0 auto;
+    /* background-color:rgba(5,2,30,0.4); */
+    color:white;
+    /* padding:10px; */
+}
+/* container styling */
+
+
+/* styling of navabar */
+.navbar a{
+
+    color: yellow; 
+    text-decoration: none;
+    margin:1em;
+    font-family: montserrat;
+    font-size:25px;
+
+  
+   
+
+
+}
+.navbar{
+    display:flex;
+    max-width:100%;
+    gap:20px;
+  
+    /* gap:30px; */
+      
+/*     
+   border-bottom:2px solid yellow; */
+}
+
+/* navbar styling */
+
+ .sfirst{
+    /* background:url("images/man-walk.png");
+    /* background-size: cover; */
+    padding:10px;
+    display:inline-flex;
+    justify-content: space-around;
+    color:#F2F0E8;
+    gap:0px;
+
+    height:45%;
+    /* align-self:flex-start; */
+    /* background-color:red; */
+
+ 
+    /* border:2px solid red;   */
+/*  */
+ }
+
+ .main{
+    margin:0 auto;
+ }
+
+ .middle{
+    padding-left:34px;
+    font-size:30px;
+    display:flex;
+    margin:0px auto;
+    /* align-self:center; */
+    /* background-color:blue; */
+    /* align-self:flex-start; */
+
+ }
+/* about me styling for who is grr */
+.about-me{
+    display:flex;
+    align-items:stretch;
+    justify-content:space-around;
+
+
+}
+
+.about-me .box{
+    background-color:rgb(37, 34, 34);
+    width:25%;
+   
+    height:min-content;
+    margin:20px;
+    padding:20px;
+    
+
+}
+
+
+/* coming soon styling */
+.coming-soon{
+    background-color:rgba(5,2,30,0.4);
+    color:white;
+    padding:20px;
+    margin:20px;
+}
