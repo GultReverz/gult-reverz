@@ -13,10 +13,10 @@
 
 body{
     /* background-color:#0B0B09; */
-    background:url("../images/experimentsBg.png");
+    background:url("../images/gradient.png");
     background-repeat:no-repeat;
     background-size:cover;
-    /* background-position:center center; */
+    background-position:center center;
 background-attachment: fixed;
    
 }
@@ -40,9 +40,11 @@ background-attachment: fixed;
 
 }
 .navbar{
-    display:flex;
+    display:inline-flex;
     max-width:100%;
-    gap:20px;
+    border-bottom:2px solid silver;
+    border-top:2px solid silver;
+    /* gap:20px; */
   
     /* gap:30px; */
       
@@ -50,11 +52,10 @@ background-attachment: fixed;
    border-bottom:2px solid yellow; */
 }
 
-/* navbar styling */
+
 
  .sfirst{
-    /* background:url("images/man-walk.png");
-    /* background-size: cover; */
+   
     padding:10px;
     display:inline-flex;
     justify-content: space-around;
@@ -62,12 +63,7 @@ background-attachment: fixed;
     gap:0px;
 
     height:45%;
-    /* align-self:flex-start; */
-    /* background-color:red; */
 
- 
-    /* border:2px solid red;   */
-/*  */
  }
 
  .main{
@@ -79,21 +75,16 @@ background-attachment: fixed;
     font-size:30px;
     display:flex;
     margin:0px auto;
-    /* align-self:center; */
-    /* background-color:blue; */
-    /* align-self:flex-start; */
+   
 
  }
 .blogs{
- /* background-color:red; */
  display:grid;
- /* background-color:silver; */
  margin:0 auto;
  width:max-content;
  padding:40px;
  grid-template-columns: auto auto;
  gap:40px;
- /* grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); */
 
 }
 .blogs .card{
@@ -144,4 +135,60 @@ background-attachment: fixed;
     cursor:pointer;
 }
 /* .card .foot{} */
+
+/* responsive design */
+@media (max-width: 600px) {
+
+    .navbar{
+        /* flex-direction: column; */
+
+        font-size:15px;
+        gap:10px;
+        margin:0px auto;
+        background-color:red; 
+        
+        width:100%;
+        
+     
+        
+    }
+    .navbar a{
+        margin:5px 0px;
+                font-size:15px;
+
+
+    }
+    .middle p{
+        font-size:16px;
+    }
+
+    .main{
+        font-size:30px;
+
+    }
+
+}
+
+footer .foot-container {
+    grid-template-columns: repeat(2, 1fr);
+    width: 90%;
+}
+
+.BLOG{
+    font-size: 20px;
+    color: #D6D3C9;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+.blogs .card .foot{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+h1.main{
+
+    font-size: 35px;
+}
 
