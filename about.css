@@ -10,15 +10,32 @@
     box-sizing: border-box;
     font-family:montserrat;
 }
+:root {
+    --bg: #0B0B09;
+    --surface: #151512;
+    --surface-light: #1D1C18;
+
+    --text: #D6D3C9;
+    --muted: #858278;
+    --accent: #E8D900;
+    --border: #39372F;
+
+    --font-main: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-editorial: 'Playfair Display', serif;
+
+    --page-width: 1200px;
+}
+
+
 
 body{
     /* background-color:#0B0B09; */
-    background:url("../images/gradient.webp");
-    background-repeat:no-repeat;
-    background-size:cover;
-    /* background-position:center center; */
-background-attachment: fixed;
-   
+  background-color:var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 /* navbar styling */
@@ -35,30 +52,6 @@ background-attachment: fixed;
 /* container styling */
 
 
-/* styling of navabar */
-.navbar a{
-
-    color: yellow; 
-    text-decoration: none;
-    margin:1em;
-    font-family: montserrat;
-    font-size:25px;
-
-  
-   
-
-
-}
-.navbar{
-    display:flex;
-    max-width:100%;
-    gap:20px;
-  
-    /* gap:30px; */
-      
-/*     
-   border-bottom:2px solid yellow; */
-}
 
 /* navbar styling */
 
@@ -94,26 +87,112 @@ background-attachment: fixed;
     /* align-self:flex-start; */
 
  }
+
+ .middle .main{
+    font-size:clamp(20px, 2vw, 30px);
+ }
 /* about me styling for who is grr */
-.about-me{
-    display:flex;
-    align-items:stretch;
-    justify-content:space-around;
 
+/* ABOUT SECTION */
 
+.about-me {
+    width: 90%;
+    max-width: var(--page-width);
+    margin: 70px auto 100px;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }
 
-.about-me .box{
-    background-color:rgb(37, 34, 34);
-    width:25%;
-   
-    height:min-content;
-    margin:20px;
-    padding:20px;
-    
+.about-me .box {
+    position: relative;
+    min-width: 0;
+    padding: 35px 28px 45px;
 
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    transition: background 0.3s ease;
 }
 
+.about-me .box:last-child {
+    border-right: none;
+}
+
+.about-me .box:hover {
+    background: var(--surface-light);
+}
+
+/* NUMBERING */
+
+.about-me .box::before {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 55px;
+}
+
+.about-me .first::before {
+    content: "001 / IDENTITY";
+}
+
+.about-me .second::before {
+    content: "002 / JOURNEY";
+}
+
+.about-me .third::before {
+    content: "003 / FUTURE";
+}
+
+/* CARD CONTENT */
+
+.about-me .box h1 {
+    font-family: var(--font-editorial);
+    font-size: clamp(23px, 2.5vw, 32px);
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 18px;
+}
+
+.about-me .box p {
+    font-family: var(--font-main);
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 340px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .about-me {
+        grid-template-columns: 1fr;
+    }
+
+    .about-me .box {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 28px 24px 35px;
+    }
+
+    .about-me .box:last-child {
+        border-bottom: none;
+    }
+
+    .about-me .box::before {
+        margin-bottom: 30px;
+    }
+}
+/* about me styling  */
 
 /* coming soon styling */
 .coming-soon{
@@ -122,3 +201,173 @@ background-attachment: fixed;
     padding:20px;
     margin:20px;
 }
+
+
+
+
+.header {
+    width: 100%;
+    padding: 25px 5%;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: var(--page-width);
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-family: var(--font-main);
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+
+
+
+.logo::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    margin-left: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-family: var(--font-mono);
+   font-size: clamp(14px, 2vw, 20px);
+    color: var(--muted);
+    transition: color 0.25s ease;
+    text-decoration:none;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.archive-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+
+
+
+/* responsiveness  */
+
+
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .archive-label {
+        display:none;
+    }
+ .blogs .card{
+        width:300px;
+    }
+}
+ /* Modern range syntax */
+@media (min-width: 601px) and (max-width: 768px) {
+  /* Mobile portrait styles */
+
+    .archive-label {
+        display:none;
+    }
+    .hero-description {
+        line-height: 1;
+    }
+    .blogs .card{
+        width: 250px;
+    }
+
+
+  .navlinks a{
+    font-size: 15px;
+    margin: 5px 0px;
+  }
+  
+
+
+
+
+}  
+
+@media (max-width: 600px) {
+  /* Mobile portrait styles */
+
+  .blogs{
+    grid-template-columns: auto;
+  }
+
+    .archive-label {
+        display:none;
+    }
+
+    .nav-links a{
+        font-size: 14px;    
+}
+
+.archive-item h3 {
+    font-size: clamp(15px, 5vw, 42px);
+}
+
+
+
+.logo{
+    font-size: 20px;
+    letter-spacing: -1px;
+}
+
+  .hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 400px) {
+  /* Mobile portrait styles */
+  .archive-label {
+        display:none;
+    }
+
+    .description{
+        display:none;
+    }
+
+     .navbar{
+    flex-direction:row-reverse;
+    
+}
+
+.navbar .nav-links{
+    gap:10px;
+}
+    .nav-links a{
+        font-size: 12px;}
+
+
+        .footer-meta span{
+            display:none;
+        }
+
+        
+/* .archive-item h3 {
+    font-size: 10px;
+} */
+   }

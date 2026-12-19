@@ -4,6 +4,26 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
+:root {
+    --bg: #0B0B09;
+    --surface: #151512;
+    --surface-light: #1D1C18;
+
+    --text: #D6D3C9;
+    --muted: #858278;
+    --accent: #E8D900;
+    --border: #39372F;
+
+    --font-main: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-editorial: 'Playfair Display', serif;
+
+    --page-width: 1200px;
+}
+
+
+
+
 *{
     margin: 0;
     padding: 0;
@@ -13,40 +33,78 @@
 
 body{
     /* background-color:#0B0B09; */
-    background:url("../images/experimentsBg.webp");
-    background-repeat:no-repeat;
-    background-size:cover;
-    background-position:center center;
+  background-color:var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    overflow-x: hidden;
 }
-
 /* navbar styling */
 
 
-/* styling of navabar */
-.navbar a{
+/* HEADER */
 
-    color: yellow; 
+.header {
+    width: 100%;
+    padding: 25px 5%;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: var(--page-width);
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-family: var(--font-main);
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: var(--text);
     text-decoration: none;
-    margin:1em;
-    font-size:20px;
-    font-family: montserrat;
-
-  
-   
-
-
-}
-.navbar{
-    display:flex;
-    max-width:100%;
-    gap:20px;
-  
-    /* gap:30px; */
-      
-/*     
-   border-bottom:2px solid yellow; */
 }
 
+.logo::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    margin-left: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-family: var(--font-mono);
+   font-size: clamp(14px, 2vw, 20px);
+    color: var(--muted);
+    transition: color 0.25s ease;
+    text-decoration:none;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.archive-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+
+/*  */
 /* navbar styling */
 
  .sfirst{
@@ -153,17 +211,7 @@ body{
 body{
     background-color: black;
 }
-/* .main{
 
-    background:url(./assets/images/bg.jpg);
-    height:70vh;
-    position:relative;
-    background-position:center center;
-    background-repeat:no-repeat;
-    background-size:cover;
-    width:100vw;
-    
-} */
 
 .main .box{
     height:70vh;
@@ -541,8 +589,11 @@ gap:0px;
 
 /* media query for the faq section  */
 
-@media(max-width:768px){
 
+@media(max-width:768px){
+.box-m-item span{
+    font-size: clamp(17px, 2vw, 20px);
+}
 .menu-bar> :first-child {
     font-size:24px;
 }
@@ -550,9 +601,95 @@ gap:0px;
 
 /* media query for footer section */
  @media (max-width: 480px) {
+    .box-m-item span{
+    font-size: clamp(17px, 2vw, 20px);
+}
     
       .foot-container{
         display:grid;
         grid-template-rows:1fr;
       }
     }
+
+
+
+
+/* responsiveness */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .archive-label {
+        display:none;
+    }
+
+}
+ /* Modern range syntax */
+@media (min-width: 601px) and (max-width: 768px) {
+  /* Mobile portrait styles */
+
+    .archive-label {
+        display:none;
+    }
+    .hero-description {
+        line-height: 1;
+    }
+
+
+  .navlinks a{
+    font-size: 15px;
+    margin: 5px 0px;
+  }
+
+
+
+
+}  
+
+@media (max-width: 600px) {
+  /* Mobile portrait styles */
+
+    .archive-label {
+        display:none;
+    }
+
+    .nav-links a{
+        font-size: 14px;    
+}
+
+.archive-item h3 {
+    font-size: clamp(15px, 5vw, 42px);
+}
+
+
+
+.logo{
+    font-size: 20px;
+    letter-spacing: -1px;
+}
+
+  .hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 400px) {
+  /* Mobile portrait styles */
+  .archive-label {
+        display:none;
+    }
+
+  .navbar{
+    flex-direction:row-reverse;
+    
+}
+
+.navbar .nav-links{
+    gap:10px;
+}
+    .nav-links a{
+        font-size: 12px;}
+
+/* .archive-item h3 {
+    font-size: 10px;
+} */
+   }
